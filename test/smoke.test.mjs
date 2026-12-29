@@ -33,3 +33,24 @@ test("HTTP round trip", async (t) => {
   );
   await c.close();
 });
+
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+if (!process.env.IMAGE_TEST)
+  test("stdio round trip without credentials", async (t) => {
+    const client = new Client({ name: "test", version: "1" });
+    await client.connect(
+      new StdioClientTransport({
+        command: process.execPath,
+        args: ["dist/index.js", "--stdio"],
+        env: { GEMINI_API_KEY: "" },
+      }),
+    );
+    t.after(() => client.close());
+    assert.equal((await client.listTools()).tools.length, 23);
+    assert.match(
+      JSON.stringify(
+        await client.callTool({ name: "list_models", arguments: {} }),
+      ),
+      /Set GEMINI_API_KEY/,
+    );
+  });
