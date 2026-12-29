@@ -1,7 +1,7 @@
 {
   "name": "gemini-mcp",
   "version": "1.0.0",
-  "description": "",
+  "description": "Gemini API tools for MCP over Streamable HTTP and stdio",
   "main": "dist/index.js",
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -36,5 +36,8 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "files": [
+    "dist"
+  ]
 }
